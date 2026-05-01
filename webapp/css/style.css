@@ -1,0 +1,10 @@
+/* Enter your custom styles here */
+/* Force horizontal scrollbar always visible on sap.ui.table */
+.distInvoiceTable .sapUiTableHSb {
+    display: block !important;
+    visibility: visible !important;
+}
+
+.distInvoiceTable .sapUiTableCtrlScr {
+    overflow-x: scroll !important;
+}

@@ -1,0 +1,657 @@
+<mvc:View 
+    controllerName="com.kw.zdistinvoice.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:mdct="sap.ui.mdc.table"
+    xmlns:smartvariants="sap.ui.comp.smartvariants"
+    displayBlock="true">
+
+    <Page
+        id="mainPage"
+        title="District Invoice Data"
+        showHeader="true">
+
+        <content>
+
+            <IconTabBar
+                id="modeTabBar"
+                select=".onTabSelect"
+                selectedKey="FL"
+                expandable="false"
+                backgroundDesign="Transparent"
+                >
+
+                <items>
+
+                    <!-- ═══════════════════════════ -->
+                    <!--     FINANCIAL LEASE TAB     -->
+                    <!-- ═══════════════════════════ -->
+                    <IconTabFilter
+                        id="tabFL"
+                        key="FL"
+                        text="Financial Lease"
+                        icon="sap-icon://loan">
+                        <content>
+
+                            <!-- Mandatory Date Panel — kept as-is -->
+                            <Panel
+                                id="filterPanelFL"
+                                headerText="Equipment Selection"
+                                expandable="true"
+                                expanded="true"
+                                expand=".onFilterPanelExpand"
+                                class="sapUiSmallMarginTop">
+
+                                <content>
+                                    <l:Grid
+                                        defaultSpan="L4 M6 S12"
+                                        containerQuery="true"
+                                        class="sapUiSmallMargin">
+                                        <l:content>
+                                            <VBox>
+                                                <Label text="Posting Date" required="true" class="sapUiSmallMarginBottom"/>
+                                                <DateRangeSelection
+                                                    id="drFL"
+                                                    placeholder="MM/DD/YYYY - MM/DD/YYYY"
+                                                    displayFormat="MM/dd/yyyy"
+                                                    valueFormat="yyyy-MM-dd"
+                                                    width="100%" />
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Equipment" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inEquipFL" placeholder="Equipment" width="100%" />
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="District" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inDistFL" placeholder="District" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Sales Organization" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inVkorgFL" placeholder="Sales Organization" width="100%" />
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Project (Recipient)" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inKunnrFL" placeholder="Project (Recipient)" width="100%" />
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Activity Type" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inActtyFL" placeholder="Activity Type" width="100%" />
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Billing Type" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inFkartFL" placeholder="Billing Type" width="100%" />
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Posting Status" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inRfbskFL" placeholder="Posting Status" width="100%" />
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="ETM Document" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inEtmdocFL" placeholder="ETM Document" width="100%" />
+                                            </VBox>
+                                        </l:content>
+                                    </l:Grid>
+                                    <Toolbar class="sapUiSmallMarginTop">
+                                        <ToolbarSpacer/>
+                                        <Button id="btnGoFL" text="Go"
+                                            type="Emphasized" press=".onGo('FL')"/>
+                                        <Button id="btnClearFL" text="Clear"
+                                            press=".onClear('FL')"/>
+                                    </Toolbar>
+                                </content>
+                            </Panel>
+
+                            <smartvariants:SmartVariantManagement
+                                id="svmFL"
+                                persistencyKey="ZDISTINV_FL_VARIANT"
+                                showExecuteOnSelection="false"
+                                showShare="true"/>
+
+                            <!-- MDC Table FL -->
+                            <mdc:Table
+                                id="tableFL"
+                                header="Financial Lease"
+                                enableExport="true"
+                                showRowCount="true"
+                                visible="false"
+                                p13nMode="Column,Sort,Group,Filter"
+                                selectionMode="None"
+                                threshold="100"
+                                noData="Execute filter to load data"
+                                delegate="{
+                                    name: 'com/kw/zdistinvoice/delegate/TableDelegate',
+                                    payload: { mode: 'FL' }
+                                }">
+
+                                <mdc:type>
+                                    <mdct:ResponsiveTableType showDetailsButton="true"/>
+                                </mdc:type>
+
+                                <mdc:columns>
+                                    <mdct:Column propertyKey="equnr"              header="Equipment"              width="12rem">
+                                        <Text text="{equnr}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="act_type"           header="Activity Type"          width="8rem">
+                                        <Text text="{act_type}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="techobj_type"       header="Object Type"            width="10rem">
+                                        <Text text="{techobj_type}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="description"        header="Object Type Text"       width="14rem">
+                                        <Text text="{description}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="equip_category"     header="Equipment Category"     width="6rem">
+                                        <Text text="{equip_category}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="district"           header="Planning Group"         width="10rem">
+                                        <ObjectStatus
+                                            text="{ path: 'district', formatter: '.formatPlanningGroupText' }"
+                                            state="{ path: 'district', formatter: '.formatPlanningGroupState' }"
+                                            inverted="true"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="recipient"          header="Customer"               width="10rem">
+                                        <Text text="{recipient}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_from"       header="Providing Company Code" width="10rem">
+                                        <Text text="{billing_from}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_to"         header="Debited Company Code"   width="10rem">
+                                        <Text text="{billing_to}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_date"       header="Posting Date"           width="10rem">
+                                        <Text text="{billing_date}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="sales_vbeln"        header="Sales Document"         width="10rem">
+                                        <Link text="{sales_vbeln}" press=".onNavVA03"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="invoice_vbeln"      header="Billing Document"       width="10rem">
+                                         <Link text="{invoice_vbeln}" press=".onNavVF03"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_type"       header="Billing Type"           width="8rem">
+                                        <Text text="{billing_type}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="net_price"          header="Net Value"              width="10rem" hAlign="End">
+                                        <Text text="{net_price}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="tax_amount"         header="Tax Amount"             width="10rem" hAlign="End">
+                                        <Text text="{tax_amount}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="currency"           header="Document Currency"      width="8rem">
+                                        <Text text="{currency}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="sender"             header="Sending"                width="14rem">
+                                        <Text text="{sender}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="receiver"           header="Receiving"              width="14rem">
+                                        <Text text="{receiver}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="j_3gbelnri"         header="Document Number"        width="10rem">
+                                        <Text text="{j_3gbelnri}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="j_3gposnri"         header="Item Number"            width="8rem">
+                                        <Text text="{j_3gposnri}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="created_date"       header="Created On"             width="10rem">
+                                        <Text text="{created_date}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="sales_posnr"        header="Sales Doc Item"         width="8rem">
+                                        <Text text="{sales_posnr}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="invoice_posnr"      header="Billing Doc Item"       width="8rem">
+                                        <Text text="{invoice_posnr}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="quantity"           header="Target Quantity"        width="8rem"  hAlign="End">
+                                        <Text text="{quantity}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="quantity_units"     header="Target Qty UoM"         width="6rem">
+                                        <Text text="{quantity_units}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="posting_status"     header="Posting Status"         width="6rem">
+                                        <Text text="{posting_status}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="status_description" header="Short Description"      width="12rem">
+                                        <Text text="{status_description}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="pb_document"        header="ETM Document"           width="10rem">
+                                        <Text text="{pb_document}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="pb_item"            header="ETM Item"               width="8rem">
+                                        <Text text="{pb_item}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="total_billed"       header="Credit Price"           width="10rem" hAlign="End">
+                                        <Text text="{total_billed}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="belnr"              header="Acctg Doc"              width="10rem">
+                                         <Link text="{belnr}" press=".onNavFB03"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="blart"              header="Document Type"          width="8rem">
+                                        <Text text="{blart}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="co_belnr"           header="CO Document"            width="10rem">
+                                        <Text text="{co_belnr}"/>
+                                    </mdct:Column>
+                                </mdc:columns>
+
+                            </mdc:Table>
+
+                        </content>
+                    </IconTabFilter>
+
+                    <!-- ═══════════════════════════ -->
+                    <!--     COMPANY RENT TAB        -->
+                    <!-- ═══════════════════════════ -->
+                    <IconTabFilter
+                        id="tabCR"
+                        key="CR"
+                        text="Company Rent"
+                        icon="sap-icon://building">
+                        <content>
+
+                            <Panel
+                                id="filterPanelCR"
+                                headerText="Equipment Selection"
+                                expandable="true"
+                                expanded="true"
+                                expand=".onFilterPanelExpand"
+                                class="sapUiSmallMarginTop">
+
+                                <content>
+                                    <l:Grid
+                                        defaultSpan="L4 M6 S12"
+                                        containerQuery="true"
+                                        class="sapUiSmallMargin">
+                                        <l:content>
+                                            <VBox>
+                                                <Label text="Posting Date" required="true" class="sapUiSmallMarginBottom"/>
+                                                <DateRangeSelection
+                                                    id="drCR"
+                                                    placeholder="MM/DD/YYYY - MM/DD/YYYY"
+                                                    displayFormat="MM/dd/yyyy"
+                                                    valueFormat="yyyy-MM-dd"
+                                                    width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Equipment" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inEquipCR" placeholder="Equipment" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="District" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inDistCR" placeholder="District" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Sales Organization" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inVkorgCR" placeholder="Sales Organization" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Project (Recipient)" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inKunnrCR" placeholder="Project (Recipient)" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Activity Type" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inActtyCR" placeholder="Activity Type" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Posting Status" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inRfbskCR" placeholder="Posting Status" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="ETM Document" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inEtmdocCR" placeholder="ETM Document" width="100%"/>
+                                            </VBox>
+                                        </l:content>
+                                    </l:Grid>
+                                    <Toolbar class="sapUiSmallMarginTop">
+                                        <ToolbarSpacer/>
+                                        <Button id="btnGoCR" text="Go"
+                                            type="Emphasized" press=".onGo('CR')"/>
+                                        <Button id="btnClearCR" text="Clear"
+                                            press=".onClear('CR')"/>
+                                    </Toolbar>
+                                </content>
+                            </Panel>
+
+                            <!-- MDC Table CR — same 33 columns, user hides via p13n -->
+                            <mdc:Table
+                                id="tableCR"
+                                header="Company Rent"
+                                enableExport="true"
+                                showRowCount="true"
+                                visible="false"
+                                p13nMode="Column,Sort,Group,Filter"
+                                selectionMode="None"
+                                threshold="100"
+                                noData="Execute filter to load data"
+                                delegate="{
+                                    name: 'com/kw/zdistinvoice/delegate/TableDelegate',
+                                    payload: { mode: 'CR' }
+                                }">
+
+                                <mdc:type>
+                                    <mdct:ResponsiveTableType showDetailsButton="true"/>
+                                </mdc:type>
+
+                                <mdc:columns>
+                                    <mdct:Column propertyKey="equnr"              header="Equipment"              width="12rem">
+                                        <Text text="{equnr}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="act_type"           header="Activity Type"          width="8rem">
+                                        <Text text="{act_type}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="techobj_type"       header="Object Type"            width="10rem">
+                                        <Text text="{techobj_type}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="description"        header="Object Type Text"       width="14rem">
+                                        <Text text="{description}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="equip_category"     header="Equipment Category"     width="6rem">
+                                        <Text text="{equip_category}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="district"           header="Planning Group"         width="10rem">
+                                        <ObjectStatus
+                                            text="{ path: 'district', formatter: '.formatPlanningGroupText' }"
+                                            state="{ path: 'district', formatter: '.formatPlanningGroupState' }"
+                                            inverted="true"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="recipient"          header="Customer"               width="10rem">
+                                        <Text text="{recipient}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_from"       header="Providing Company Code" width="10rem">
+                                        <Text text="{billing_from}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_to"         header="Debited Company Code"   width="10rem">
+                                        <Text text="{billing_to}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_date"       header="Posting Date"           width="10rem">
+                                        <Text text="{billing_date}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="sales_vbeln"        header="Sales Document"         width="10rem">
+                                        <Link text="{sales_vbeln}" press=".onNavVA03"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="invoice_vbeln"      header="Billing Document"       width="10rem">
+                                         <Link text="{invoice_vbeln}" press=".onNavVF03"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_type"       header="Billing Type"           width="8rem">
+                                        <Text text="{billing_type}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="net_price"          header="Net Value"              width="10rem" hAlign="End">
+                                        <Text text="{net_price}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="tax_amount"         header="Tax Amount"             width="10rem" hAlign="End">
+                                        <Text text="{tax_amount}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="currency"           header="Document Currency"      width="8rem">
+                                        <Text text="{currency}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="sender"             header="Sending"                width="14rem">
+                                        <Text text="{sender}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="receiver"           header="Receiving"              width="14rem">
+                                        <Text text="{receiver}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="j_3gbelnri"         header="Document Number"        width="10rem">
+                                        <Text text="{j_3gbelnri}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="j_3gposnri"         header="Item Number"            width="8rem">
+                                        <Text text="{j_3gposnri}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="created_date"       header="Created On"             width="10rem">
+                                        <Text text="{created_date}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="sales_posnr"        header="Sales Doc Item"         width="8rem">
+                                        <Text text="{sales_posnr}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="invoice_posnr"      header="Billing Doc Item"       width="8rem">
+                                        <Text text="{invoice_posnr}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="quantity"           header="Target Quantity"        width="8rem"  hAlign="End">
+                                        <Text text="{quantity}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="quantity_units"     header="Target Qty UoM"         width="6rem">
+                                        <Text text="{quantity_units}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="posting_status"     header="Posting Status"         width="6rem">
+                                        <Text text="{posting_status}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="status_description" header="Short Description"      width="12rem">
+                                        <Text text="{status_description}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="pb_document"        header="ETM Document"           width="10rem">
+                                        <Text text="{pb_document}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="pb_item"            header="ETM Item"               width="8rem">
+                                        <Text text="{pb_item}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="total_billed"       header="Credit Price"           width="10rem" hAlign="End">
+                                        <Text text="{total_billed}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="belnr"              header="Acctg Doc"              width="10rem">
+                                         <Link text="{belnr}" press=".onNavFB03"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="blart"              header="Document Type"          width="8rem">
+                                        <Text text="{blart}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="co_belnr"           header="CO Document"            width="10rem">
+                                        <Text text="{co_belnr}"/>
+                                    </mdct:Column>
+                                </mdc:columns>
+
+                            </mdc:Table>
+
+                        </content>
+                    </IconTabFilter>
+
+                    <!-- ═══════════════════════════ -->
+                    <!--     OTHER BILLINGS TAB      -->
+                    <!-- ═══════════════════════════ -->
+                    <IconTabFilter
+                        id="tabOB"
+                        key="OB"
+                        text="Other Billings"
+                        icon="sap-icon://document">
+                        <content>
+
+                            <Panel
+                                id="filterPanelOB"
+                                headerText="Equipment Selection"
+                                expandable="true"
+                                expanded="true"
+                                expand=".onFilterPanelExpand"
+                                class="sapUiSmallMarginTop">
+
+                                <content>
+                                    <l:Grid
+                                        defaultSpan="L4 M6 S12"
+                                        containerQuery="true"
+                                        class="sapUiSmallMargin">
+                                        <l:content>
+                                            <VBox>
+                                                <Label text="Posting Date" required="true" class="sapUiSmallMarginBottom"/>
+                                                <DateRangeSelection
+                                                    id="drOB"
+                                                    placeholder="MM/DD/YYYY - MM/DD/YYYY"
+                                                    displayFormat="MM/dd/yyyy"
+                                                    valueFormat="yyyy-MM-dd"
+                                                    width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Equipment" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inEquipOB" placeholder="Equipment" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="District" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inDistOB" placeholder="District" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Sales Organization" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inVkorgOB" placeholder="Sales Organization" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Project (Recipient)" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inKunnrOB" placeholder="Project (Recipient)" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Activity Type" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inActtyOB" placeholder="Activity Type" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Billing Type" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inFkartOB" placeholder="Billing Type" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="Posting Status" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inRfbskOB" placeholder="Posting Status" width="100%"/>
+                                            </VBox>
+                                            <VBox>
+                                                <Label text="ETM Document" class="sapUiSmallMarginBottom"/>
+                                                <Input id="inEtmdocOB" placeholder="ETM Document" width="100%"/>
+                                            </VBox>
+                                        </l:content>
+                                    </l:Grid>
+                                    <Toolbar class="sapUiSmallMarginTop">
+                                        <ToolbarSpacer/>
+                                        <Button id="btnGoOB" text="Go"
+                                            type="Emphasized" press=".onGo('OB')"/>
+                                        <Button id="btnClearOB" text="Clear"
+                                            press=".onClear('OB')"/>
+                                    </Toolbar>
+                                </content>
+                            </Panel>
+
+                            <!-- MDC Table OB — same 33 columns -->
+                            <mdc:Table
+                                id="tableOB"
+                                header="Other Billings"
+                                enableExport="true"
+                                showRowCount="true"
+                                visible="false"
+                                p13nMode="Column,Sort,Group,Filter"
+                                selectionMode="None"
+                                threshold="100"
+                                noData="Execute filter to load data"
+                                delegate="{
+                                    name: 'com/kw/zdistinvoice/delegate/TableDelegate',
+                                    payload: { mode: 'OB' }
+                                }">
+
+                                <mdc:type>
+                                    <mdct:ResponsiveTableType showDetailsButton="true"/>
+                                </mdc:type>
+
+                                <mdc:columns>
+                                    <mdct:Column propertyKey="equnr"              header="Equipment"              width="12rem">
+                                        <Text text="{equnr}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="act_type"           header="Activity Type"          width="8rem">
+                                        <Text text="{act_type}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="techobj_type"       header="Object Type"            width="10rem">
+                                        <Text text="{techobj_type}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="description"        header="Object Type Text"       width="14rem">
+                                        <Text text="{description}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="equip_category"     header="Equipment Category"     width="6rem">
+                                        <Text text="{equip_category}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="district"           header="Planning Group"         width="10rem">
+                                        <ObjectStatus
+                                            text="{ path: 'district', formatter: '.formatPlanningGroupText' }"
+                                            state="{ path: 'district', formatter: '.formatPlanningGroupState' }"
+                                            inverted="true"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="recipient"          header="Customer"               width="10rem">
+                                        <Text text="{recipient}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_from"       header="Providing Company Code" width="10rem">
+                                        <Text text="{billing_from}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_to"         header="Debited Company Code"   width="10rem">
+                                        <Text text="{billing_to}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_date"       header="Posting Date"           width="10rem">
+                                        <Text text="{billing_date}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="sales_vbeln"        header="Sales Document"         width="10rem">
+                                        <Link text="{sales_vbeln}" press=".onNavVA03"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="invoice_vbeln"      header="Billing Document"       width="10rem">
+                                         <Link text="{invoice_vbeln}" press=".onNavVF03"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="billing_type"       header="Billing Type"           width="8rem">
+                                        <Text text="{billing_type}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="net_price"          header="Net Value"              width="10rem" hAlign="End">
+                                        <Text text="{net_price}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="tax_amount"         header="Tax Amount"             width="10rem" hAlign="End">
+                                        <Text text="{tax_amount}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="currency"           header="Document Currency"      width="8rem">
+                                        <Text text="{currency}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="sender"             header="Sending"                width="14rem">
+                                        <Text text="{sender}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="receiver"           header="Receiving"              width="14rem">
+                                        <Text text="{receiver}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="j_3gbelnri"         header="Document Number"        width="10rem">
+                                        <Text text="{j_3gbelnri}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="j_3gposnri"         header="Item Number"            width="8rem">
+                                        <Text text="{j_3gposnri}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="created_date"       header="Created On"             width="10rem">
+                                        <Text text="{created_date}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="sales_posnr"        header="Sales Doc Item"         width="8rem">
+                                        <Text text="{sales_posnr}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="invoice_posnr"      header="Billing Doc Item"       width="8rem">
+                                        <Text text="{invoice_posnr}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="quantity"           header="Target Quantity"        width="8rem"  hAlign="End">
+                                        <Text text="{quantity}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="quantity_units"     header="Target Qty UoM"         width="6rem">
+                                        <Text text="{quantity_units}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="posting_status"     header="Posting Status"         width="6rem">
+                                        <Text text="{posting_status}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="status_description" header="Short Description"      width="12rem">
+                                        <Text text="{status_description}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="pb_document"        header="ETM Document"           width="10rem">
+                                        <Text text="{pb_document}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="pb_item"            header="ETM Item"               width="8rem">
+                                        <Text text="{pb_item}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="total_billed"       header="Credit Price"           width="10rem" hAlign="End">
+                                        <Text text="{total_billed}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="belnr"              header="Acctg Doc"              width="10rem">
+                                         <Link text="{belnr}" press=".onNavFB03"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="blart"              header="Document Type"          width="8rem">
+                                        <Text text="{blart}"/>
+                                    </mdct:Column>
+                                    <mdct:Column propertyKey="co_belnr"           header="CO Document"            width="10rem">
+                                        <Text text="{co_belnr}"/>
+                                    </mdct:Column>
+                                </mdc:columns>
+
+                            </mdc:Table>
+
+                        </content>
+                    </IconTabFilter>
+
+                </items>
+            </IconTabBar>
+
+        </content>
+    </Page>
+</mvc:View>

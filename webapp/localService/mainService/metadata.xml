@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="SAP__common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="SAP__measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Core.V1" Alias="SAP__core"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="SAP__capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="SAP__aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="SAP__validation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="SAP__UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HTML5',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.HTML5.v1" Alias="SAP__HTML5"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PDF',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.PDF.v1" Alias="SAP__PDF"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_SESSION',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Session.v1" Alias="SAP__session"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_HIERARCHY',Version='0001',SAP__Origin='LOCAL')/$value">
+        <edmx:Include Namespace="com.sap.vocabularies.Hierarchy.v1" Alias="SAP__hierarchy"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="com.sap.gateway.srvd.zui_dist_invoice.v0001" Alias="SAP__self">
+            <Annotation Term="SAP__core.SchemaVersion" String="1.0.0"/>
+            <EntityType Name="DistInvoiceType">
+                <Key>
+                    <PropertyRef Name="invoice_uuid"/>
+                </Key>
+                <Property Name="invoice_uuid" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="billing_mode" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="equnr" Type="Edm.String" Nullable="false" MaxLength="18"/>
+                <Property Name="techobj_type" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="equip_category" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="description" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="billing_date" Type="Edm.Date"/>
+                <Property Name="created_date" Type="Edm.Date"/>
+                <Property Name="billing_from" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="billing_to" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="recipient" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="receiver" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="sender" Type="Edm.String" Nullable="false" MaxLength="20"/>
+                <Property Name="net_price" Type="Edm.Decimal" Nullable="false" Precision="15" Scale="variable"/>
+                <Property Name="tax_amount" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="variable"/>
+                <Property Name="total_billed" Type="Edm.Decimal" Nullable="false" Precision="11" Scale="variable"/>
+                <Property Name="currency" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="quantity" Type="Edm.Decimal" Nullable="false" Precision="13" Scale="3"/>
+                <Property Name="quantity_units" Type="Edm.String" Nullable="false" MaxLength="3"/>
+                <Property Name="act_type" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="district" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="billing_type" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="posting_status" Type="Edm.String" Nullable="false" MaxLength="1"/>
+                <Property Name="status_description" Type="Edm.String" Nullable="false" MaxLength="60"/>
+                <Property Name="sales_vbeln" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="sales_posnr" Type="Edm.String" Nullable="false" MaxLength="6"/>
+                <Property Name="invoice_vbeln" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="invoice_posnr" Type="Edm.String" Nullable="false" MaxLength="6"/>
+                <Property Name="j_3gbelnri" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="j_3gposnri" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="pb_document" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="pb_item" Type="Edm.String" Nullable="false" MaxLength="5"/>
+                <Property Name="belnr" Type="Edm.String" Nullable="false" MaxLength="10"/>
+                <Property Name="blart" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="co_belnr" Type="Edm.String" Nullable="false" MaxLength="10"/>
+            </EntityType>
+            <EntityContainer Name="Container">
+                <EntitySet Name="DistInvoice" EntityType="com.sap.gateway.srvd.zui_dist_invoice.v0001.DistInvoiceType"/>
+            </EntityContainer>
+            <Annotations Target="SAP__self.DistInvoiceType/billing_mode">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Component of the Version Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/equnr">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Equipment"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Equipment Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/techobj_type">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Object Type"/>
+                <Annotation Term="SAP__common.Heading" String="ObjectType"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Type of Technical Object"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/equip_category">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Equipment category"/>
+                <Annotation Term="SAP__common.Heading" String="C"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/billing_from">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Prov. co. code"/>
+                <Annotation Term="SAP__common.Heading" String="PrvCoCd"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Providing Company Code"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/billing_to">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Dbtd co. code"/>
+                <Annotation Term="SAP__common.Heading" String="DbCoCde"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Debited company code"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/recipient">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Customer"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Customer Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/net_price">
+                <Annotation Term="SAP__measures.ISOCurrency" Path="currency"/>
+                <Annotation Term="SAP__common.Label" String="Net Value"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Net Value of the Document Item in Document Currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/tax_amount">
+                <Annotation Term="SAP__measures.ISOCurrency" Path="currency"/>
+                <Annotation Term="SAP__common.Label" String="Tax Amount"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Tax Amount in Document Currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/total_billed">
+                <Annotation Term="SAP__measures.ISOCurrency" Path="currency"/>
+                <Annotation Term="SAP__common.Label" String="Credit Price"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Item credit price"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/currency">
+                <Annotation Term="SAP__common.IsCurrency"/>
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Document Currency"/>
+                <Annotation Term="SAP__common.Heading" String="Crcy"/>
+                <Annotation Term="SAP__common.QuickInfo" String="SD Document Currency"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/quantity">
+                <Annotation Term="SAP__measures.Unit" Path="quantity_units"/>
+                <Annotation Term="SAP__common.Label" String="Target Quantity"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Target Quantity in Sales Units"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/quantity_units">
+                <Annotation Term="SAP__common.IsUnit"/>
+                <Annotation Term="SAP__common.Label" String="Target Quantity UoM"/>
+                <Annotation Term="SAP__common.Heading" String="UoM"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/act_type">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Activity type"/>
+                <Annotation Term="SAP__common.Heading" String="AType"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Activity Type"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/district">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Planning Group"/>
+                <Annotation Term="SAP__common.Heading" String="PGrp"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/billing_type">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Billing Type"/>
+                <Annotation Term="SAP__common.Heading" String="BillT"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/posting_status">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Posting Status"/>
+                <Annotation Term="SAP__common.Heading" String="PsSt"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Status for Transfer to Accounting"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/sales_vbeln">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Sales Document"/>
+                <Annotation Term="SAP__common.Heading" String="Sales Doc."/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/sales_posnr">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Sales Document Item"/>
+                <Annotation Term="SAP__common.Heading" String="Item"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/invoice_vbeln">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Billing Document"/>
+                <Annotation Term="SAP__common.Heading" String="Bill. Doc."/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/invoice_posnr">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Item"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Billing Item"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/j_3gbelnri">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Document number"/>
+                <Annotation Term="SAP__common.Heading" String="Doc. number"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Document Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/j_3gposnri">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="Item number"/>
+                <Annotation Term="SAP__common.Heading" String="ItmNo."/>
+                <Annotation Term="SAP__common.QuickInfo" String="Document Item"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/pb_document">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="ETM Document"/>
+                <Annotation Term="SAP__common.QuickInfo" String="ETM Document Number"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/pb_item">
+                <Annotation Term="SAP__common.IsDigitSequence"/>
+                <Annotation Term="SAP__common.Label" String="ETM Item"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/belnr">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Document Number"/>
+                <Annotation Term="SAP__common.Heading" String="DocumentNo"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Document Number of an Accounting Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/blart">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Document Type"/>
+                <Annotation Term="SAP__common.Heading" String="Doc. Type"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/co_belnr">
+                <Annotation Term="SAP__common.IsUpperCase"/>
+                <Annotation Term="SAP__common.Label" String="Document Number"/>
+                <Annotation Term="SAP__common.Heading" String="DocumentNo"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType">
+                <Annotation Term="SAP__common.Label" String="District Invoice - Custom Entity"/>
+            </Annotations>
+            <Annotations Target="SAP__self.Container/DistInvoice">
+                <Annotation Term="SAP__capabilities.SearchRestrictions">
+                    <Record>
+                        <PropertyValue Property="Searchable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                        <PropertyValue Property="QueryOptions">
+                            <Record>
+                                <PropertyValue Property="SelectSupported" Bool="true"/>
+                            </Record>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="net_price"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="tax_amount"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="total_billed"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="quantity"/>
+                                    <PropertyValue Property="AllowedExpressions" String="MultiValue"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="SAP__self.Container">
+                <Annotation Term="SAP__CodeList.CurrencyCodes">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="Currencies"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__CodeList.UnitsOfMeasure">
+                    <Record>
+                        <PropertyValue Property="Url" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="CollectionPath" String="UnitsOfMeasure"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="SAP__aggregation.RollupType/None"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+                <Annotation Term="SAP__capabilities.FilterFunctions">
+                    <Collection>
+                        <String>eq</String>
+                        <String>ne</String>
+                        <String>gt</String>
+                        <String>ge</String>
+                        <String>lt</String>
+                        <String>le</String>
+                        <String>and</String>
+                        <String>or</String>
+                        <String>contains</String>
+                        <String>startswith</String>
+                        <String>endswith</String>
+                        <String>any</String>
+                        <String>all</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.SupportedFormats">
+                    <Collection>
+                        <String>application/json</String>
+                        <String>application/pdf</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="SAP__PDF.Features">
+                    <Record>
+                        <PropertyValue Property="DocumentDescriptionReference" String="../../../../default/iwbep/common/0001/$metadata"/>
+                        <PropertyValue Property="DocumentDescriptionCollection" String="MyDocumentDescriptions"/>
+                        <PropertyValue Property="ArchiveFormat" Bool="true"/>
+                        <PropertyValue Property="Border" Bool="true"/>
+                        <PropertyValue Property="CoverPage" Bool="true"/>
+                        <PropertyValue Property="FitToPage" Bool="true"/>
+                        <PropertyValue Property="FontName" Bool="true"/>
+                        <PropertyValue Property="FontSize" Bool="true"/>
+                        <PropertyValue Property="Margin" Bool="true"/>
+                        <PropertyValue Property="Padding" Bool="true"/>
+                        <PropertyValue Property="Signature" Bool="true"/>
+                        <PropertyValue Property="HeaderFooter" Bool="true"/>
+                        <PropertyValue Property="ResultSizeDefault" Int="20000"/>
+                        <PropertyValue Property="ResultSizeMaximum" Int="20000"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__capabilities.KeyAsSegmentSupported"/>
+                <Annotation Term="SAP__capabilities.AsynchronousRequestsSupported"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/invoice_uuid">
+                <Annotation Term="SAP__common.Label" String="UUID"/>
+                <Annotation Term="SAP__common.QuickInfo" String="16 Byte UUID in 16 Bytes (Raw Format)"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/description">
+                <Annotation Term="SAP__common.Label" String="Object type text"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Text for Object Type"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/billing_date">
+                <Annotation Term="SAP__common.Label" String="Posting Date"/>
+                <Annotation Term="SAP__common.Heading" String="Pstng Date"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Posting Date in the Document"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/created_date">
+                <Annotation Term="SAP__common.Label" String="Created On"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Record Creation Date"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/receiver">
+                <Annotation Term="SAP__common.Label" String="Receiving"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Receiving WBS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/sender">
+                <Annotation Term="SAP__common.Label" String="Sending"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Sending WBS"/>
+            </Annotations>
+            <Annotations Target="SAP__self.DistInvoiceType/status_description">
+                <Annotation Term="SAP__common.Label" String="Short Description"/>
+                <Annotation Term="SAP__common.QuickInfo" String="Short Text for Fixed Values"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
